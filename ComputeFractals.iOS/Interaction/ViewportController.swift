@@ -5,7 +5,7 @@
 //  Created by Dipankar Biswas on 4/28/26.
 //
 
-import SwiftUI 
+import SwiftUI
 import Observation
 
 @Observable
