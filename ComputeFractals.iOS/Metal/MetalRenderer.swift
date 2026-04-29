@@ -19,7 +19,7 @@ class MetalRenderer: NSObject, MTKViewDelegate {
     
     var viewport: ComplexViewport = .defaultMandelbrot
     var settings: FractalSettings = FractalSettings()
-    var gestureState: GestureStateModel = GestureStateModel()
+    var isInteracting: Bool = false
     
     var lastFrameTime: CFAbsoluteTime = CFAbsoluteTimeGetCurrent()
     
@@ -76,7 +76,7 @@ class MetalRenderer: NSObject, MTKViewDelegate {
             aspectRatio: aspect,
             renderSize: renderSize,
             maxIterations: Int32(settings.maxIterations),
-            effectiveIterations: Int32(settings.effectiveIterations(isInteracting: gestureState.isInteracting)),
+            effectiveIterations: Int32(settings.effectiveIterations(isInteracting: isInteracting)),
             escapeRadius: Float(settings.escapeRadius),
             fractalType: Int32(settings.fractalType.rawValue),
             palette: Int32(settings.colorPalette.rawValue),

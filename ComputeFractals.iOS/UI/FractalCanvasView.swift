@@ -5,7 +5,6 @@
 //  Created by Dipankar Biswas on 4/29/26.
 //
 
-import Foundation
 import SwiftUI
 
 struct FractalCanvasView: View {
@@ -19,9 +18,18 @@ struct FractalCanvasView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .topTrailing) {
-                MetalView(viewportController: viewportController,
-                          settings: settings,
-                          gestureState: gestureState)
+                MetalView(viewport: viewportController.viewport,
+                          fractalType: settings.fractalType,
+                          maxIterations: settings.maxIterations,
+                          colorPalette: settings.colorPalette,
+                          escapeRadius: settings.escapeRadius,
+                          juliaCReal: settings.juliaCReal,
+                          juliaCImag: settings.juliaCImag,
+                          multibrotPower: settings.multibrotPower,
+                          smoothColoringEnabled: settings.smoothColoringEnabled,
+                          renderQuality: settings.renderQuality,
+                          isInteracting: gestureState.isInteracting,
+                          settings: settings)
                 .edgesIgnoringSafeArea(.all)
                 
                 Color.black.opacity(0.001)

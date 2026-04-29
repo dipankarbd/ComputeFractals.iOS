@@ -9,9 +9,19 @@ import SwiftUI
 import MetalKit
 
 struct MetalView: UIViewRepresentable {
-    var viewportController: ViewportController
+    var viewport: ComplexViewport
+    var fractalType: FractalType
+    var maxIterations: Int
+    var colorPalette: ColorPalette
+    var escapeRadius: Double
+    var juliaCReal: Double
+    var juliaCImag: Double
+    var multibrotPower: Double
+    var smoothColoringEnabled: Bool
+    var renderQuality: RenderQuality
+    var isInteracting: Bool
+    
     var settings: FractalSettings
-    var gestureState: GestureStateModel
     
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -35,9 +45,9 @@ struct MetalView: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: MTKView, context: Context) {
-        context.coordinator.renderer?.viewport = viewportController.viewport
+        context.coordinator.renderer?.viewport = viewport
         context.coordinator.renderer?.settings = settings
-        context.coordinator.renderer?.gestureState = gestureState
+        context.coordinator.renderer?.isInteracting = isInteracting
         
         let newSize = CGSize(
             width: uiView.bounds.width * uiView.contentScaleFactor,
